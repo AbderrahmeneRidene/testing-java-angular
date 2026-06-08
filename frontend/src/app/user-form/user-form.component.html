@@ -1,0 +1,24 @@
+<div class="form-container">
+  <h2>Inscription Utilisateur</h2>
+  <form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="username">Nom d'utilisateur</label>
+      <input id="username" type="text" formControlName="username" />
+      <div *ngIf="userForm.get('username')?.touched && userForm.get('username')?.invalid" class="error">
+        <small *ngIf="userForm.get('username')?.errors?.['required']">Le nom d'utilisateur est requis.</small>
+        <small *ngIf="userForm.get('username')?.errors?.['minlength']">Le nom d'utilisateur doit faire au moins 4 caractères.</small>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="email">Adresse Email</label>
+      <input id="email" type="email" formControlName="email" />
+      <div *ngIf="userForm.get('email')?.touched && userForm.get('email')?.invalid" class="error">
+        <small *ngIf="userForm.get('email')?.errors?.['required']">L'adresse email est requise.</small>
+        <small *ngIf="userForm.get('email')?.errors?.['email']">Format d'email invalide.</small>
+      </div>
+    </div>
+
+    <button type="submit" [disabled]="userForm.invalid">S'inscrire</button>
+  </form>
+</div>
